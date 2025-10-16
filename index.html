@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TG Bot Host</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="container">
+    <h1>TG Python Bot Host</h1>
+
+    <div class="panel">
+      <h2>Status: <span id="status">{{ status }}</span></h2>
+      <form action="/start" method="post" style="display:inline-block">
+        <button type="submit">Start</button>
+      </form>
+      <form action="/stop" method="post" style="display:inline-block">
+        <button type="submit">Stop</button>
+      </form>
+      <form action="/restart" method="post" style="display:inline-block">
+        <button type="submit">Restart</button>
+      </form>
+      <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+    </div>
+
+    <div class="panel">
+      <h2>Upload bot .py</h2>
+      <form action="/upload_bot" method="post" enctype="multipart/form-data">
+        <input type="file" name="botfile" accept=".py" required>
+        <button type="submit">Upload</button>
+      </form>
+      <p>Or edit current bot below and Save & Restart</p>
+      <form action="/save_edit" method="post">
+        <textarea name="code_area" id="code_area" rows="18">{{ code }}</textarea>
+        <br>
+        <button type="submit">Save & Restart</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>requirements.txt</h2>
+      <form action="/upload_requirements" method="post" enctype="multipart/form-data">
+        <input type="file" name="reqfile" accept=".txt,.in">
+        <button type="submit">Upload requirements.txt</button>
+      </form>
+      <pre style="background:#111;color:#eee;padding:8px;overflow:auto">{{ requirements }}</pre>
+    </div>
+
+    <div class="panel">
+      <h2>Log (tail)</h2>
+      <form action="/download_log" method="get" style="display:inline-block">
+        <button type="submit">Download full log</button>
+      </form>
+      <pre id="logblock">{{ logfile }}</pre>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="panel">
+          <ul>
+            {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <footer>
+      <small>Use only trusted code. For production add auth & sandboxing.</small>
+    </footer>
+  </div>
+
+  <script>
+    setInterval(function(){
+      fetch(window.location.href, {cache: "no-store"}).then(r => r.text()).then(html=>{
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const s = doc.querySelector("#status");
+        const l = doc.querySelector("#logblock");
+        if(s) document.querySelector("#status").innerHTML = s.innerHTML;
+        if(l) document.querySelector("#logblock").innerHTML = l.innerHTML;
+      }).catch(e=>console.log("refresh error", e));
+    }, 5000);
+  </script>
+</body>
+</html>

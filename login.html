@@ -1,0 +1,28 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login - TG Bot Host</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="container">
+    <h1>Login</h1>
+    <form method="post" action="/login">
+      <label>Username</label><br>
+      <input name="username" placeholder="admin"><br><br>
+      <label>Password</label><br>
+      <input type="password" name="password" placeholder="1234"><br><br>
+      <button type="submit">Login</button>
+    </form>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="panel"><ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul></div>
+      {% endif %}
+    {% endwith %}
+    <footer><small>Default: admin / 1234. Change with ENV vars ADMIN_USER and ADMIN_PASS.</small></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+
+version: "3.8"
+services:
+  tg-host:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./templates:/app/templates
+      - ./static:/app/static
+    restart: unless-stopped

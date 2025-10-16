@@ -1,0 +1,11 @@
+
+body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#0f172a;color:#e6eef8;margin:0;padding:20px}
+.container{max-width:1000px;margin:0 auto}
+h1{font-size:28px}
+.panel{background:#111827;padding:16px;border-radius:8px;margin-top:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+button{background:#2563eb;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+input[type=text], input[type=password]{padding:8px;border-radius:6px;border:1px solid #233247;background:#0b1220;color:#e6eef8;width:100%}
+textarea{width:100%;font-family:monospace;background:#0b1220;color:#e6eef8;padding:8px;border-radius:6px;border:1px solid #233247}
+pre{white-space:pre-wrap}
+.btn-logout{float:right;color:#f87171;text-decoration:none}
+footer{margin-top:16px;color:#94a3b8}
